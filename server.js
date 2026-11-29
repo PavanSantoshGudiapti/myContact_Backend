@@ -4,6 +4,7 @@ const connectionDb = require("./config/dbConnection");
 const dotenv = require("dotenv").config();
 
 const rateLimit = require('express-rate-limit');
+const requestLogger = require("./middleware/requestLogger");
 
 const limiter = rateLimit({
     windowMs: 15 * 60 * 1000, // 15 minutes
@@ -18,6 +19,7 @@ app.use(limiter);
 
 const PORT = process.env.PORT || 5000;
 
+app.use(requestLogger);
 app.use(express.json());
 app.use("/api/contact", require("./routes/contactRouter"));
 app.use("/api/user", require("./routes/userRouter"));
