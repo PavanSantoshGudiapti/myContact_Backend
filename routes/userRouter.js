@@ -5,7 +5,7 @@ const {
   loginUser,
   currentUser,
 } = require("../controllers/userController");
-const validateToken = require("../moddleware/validateTokenHandler");
+const validateToken = require("../middleware/validateTokenHandler");
 
 router.post("/register", registerUser);
 
