@@ -3,6 +3,11 @@ const userModel = require("../model/userModel");
 const bcrypt = require("bcrypt");
 const jwt = require("jsonwebtoken");
 const logger = require("../config/logger");
+const {
+    generateAccessToken,
+    generateRefreshToken,
+    hashToken
+} = require("../utilites/token.utils");
 
 // @dec Register a user
 // @route api/user/register
@@ -68,28 +73,17 @@ const loginUser = asyncHandler(async (req, res) => {
     res.status(400);
     throw new Error("All Fields are mondatory!");
   }
-
   const user = await userModel.findOne({ email });
-  // compare password with hashedpassword
-  if (user && (await bcrypt.compare(password, user.password))) {
-    const accessToken = jwt.sign(
-      {
-        user: {
-          userName: user.userName,
-          email: user.email,
-          id: user.id,
-        },
-      },
-      process.env.ACCESS_TOKEN_SECERT,
-      { expiresIn: "15m" }
-    );
 
+  const accessToken = generateAccessToken(password, user);
+
+  if(accessToken){
     res.status(201).json({ accessToken });
-  } else {
+    res.json({ message: "login the user" });
+  }else{
     res.status(401);
     throw new Error("email or password not vaild");
   }
-  res.json({ message: "login the user" });
 });
 
 // @dec get current user information

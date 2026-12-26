@@ -15,3 +15,8 @@ Sign and Verify the JWT Token
 Protacted Route
 User Authorization
 API Testing
+
+implemented Redis 
+URL: redis-cli -u 
+redis://default:H1cTy8VpPPTAg8v9NyBaprZM0q9bSewQ@balance-club-order-59507.db.redis.io:16019
+
